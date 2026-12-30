@@ -18,11 +18,12 @@ hostname = 360.com, bp-api.bestv.com.cn
  * 看东方 NBA & 电视剧 → HTML + M3U (v2026-04-25)
  ****************************************************************/
 
-const $origDone = $done;
-$done = (obj = {}) => {
-  this.$prefs || (obj.status &&= +String(obj.status).match(/\b\d{3}\b/)[0]);
-  $origDone(obj);
-};
+// const $origDone = $done;
+// $done = (obj = {}) => {
+//   this.$prefs || (obj.status &&= +String(obj.status).match(/\b\d{3}\b/)[0]);
+//   $origDone(obj);
+// };
+$done({});
 const store = {
   get: this.$prefs?.valueForKey ?? $persistentStore.read,
   set: (k, v) => (this.$prefs?.setValueForKey ?? $persistentStore.write)(v, k)
