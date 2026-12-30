@@ -167,7 +167,6 @@ if (
 async function parseVideoApi() {
   try {
     let raw = $response.body;
-    console.log(raw)
     if (typeof raw !== 'string') raw = String(raw || '');
     let parsed = safeJson(raw);
     if (!parsed) {
